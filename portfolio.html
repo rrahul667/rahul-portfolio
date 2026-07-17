@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12141C;
+    --card:#1B1E29;
+    --border:#2A2E3D;
+    --paper:#EDEAE3;
+    --muted:#9098AC;
+    --amber:#D4A75C;
+    --slate:#8B9BC4;
+    --sage:#7FA88C;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:var(--ink); }
+
+  .wrap{ max-width:880px; margin:0 auto; padding:0 24px; }
+  a{ color:inherit; text-decoration:none; }
+
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,20,28,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    height:64px;
+  }
+  .nav-logo{ font-family:'Space Grotesk'; font-weight:600; font-size:1.05rem; letter-spacing:-0.02em; }
+  .nav-logo span{ color:var(--amber); }
+  .nav-links{ display:flex; gap:28px; font-size:0.9rem; color:var(--muted); }
+  .nav-links a:hover{ color:var(--paper); }
+
+  /* ===== HERO ===== */
+  header.hero{ padding:96px 0 80px; border-bottom:1px solid var(--border); }
+  .status-line{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.85rem; color:var(--sage);
+    margin-bottom:28px;
+    padding:6px 12px;
+    border:1px solid var(--border);
+    border-radius:20px;
+  }
+  .status-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--sage);
+    box-shadow:0 0 0 0 rgba(127,168,140,0.5);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(127,168,140,0.4); }
+    70%{ box-shadow:0 0 0 6px rgba(127,168,140,0); }
+    100%{ box-shadow:0 0 0 0 rgba(127,168,140,0); }
+  }
+  .cursor{
+    display:inline-block; width:2px; height:1em; background:var(--sage);
+    animation:blink 1s step-end infinite; vertical-align:text-bottom;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    font-weight:600;
+    letter-spacing:-0.03em;
+    line-height:1.1;
+    margin-bottom:20px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--amber); }
+  .hero p{
+    max-width:520px;
+    color:var(--muted);
+    font-size:1.05rem;
+    margin-bottom:36px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px;
+    border-radius:8px;
+    font-size:0.9rem; font-weight:500;
+    font-family:'Inter';
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{ background:var(--amber); color:var(--ink); }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid var(--border); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--slate); transform:translateY(-2px); }
+
+  /* ===== SECTION HEADERS ===== */
+  section{ padding:72px 0; border-bottom:1px solid var(--border); }
+  .section-label{
+    font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--amber);
+    letter-spacing:0.05em; margin-bottom:10px; text-transform:uppercase;
+  }
+  .section-title{ font-size:1.7rem; font-weight:600; margin-bottom:36px; letter-spacing:-0.02em; }
+
+  /* ===== ABOUT ===== */
+  .about-text{ max-width:640px; color:var(--muted); font-size:1.02rem; }
+  .about-text strong{ color:var(--paper); font-weight:500; }
+
+  /* ===== PROJECTS ===== */
+  .projects-grid{ display:grid; gap:20px; }
+  .project-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .project-card:hover{ border-color:var(--slate); transform:translateY(-3px); }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:16px; margin-bottom:12px;
+  }
+  .project-title{ font-size:1.2rem; font-weight:600; }
+  .project-links{ display:flex; gap:14px; font-size:0.85rem; flex-shrink:0; }
+  .project-links a{ color:var(--slate); }
+  .project-links a:hover{ color:var(--amber); }
+  .project-desc{ color:var(--muted); font-size:0.95rem; margin-bottom:16px; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tag{
+    font-family:'JetBrains Mono'; font-size:0.72rem;
+    padding:4px 10px; border-radius:5px;
+    background:rgba(212,167,92,0.08);
+    color:var(--amber);
+    border:1px solid rgba(212,167,92,0.2);
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-group{ margin-bottom:24px; }
+  .skills-group-label{ font-size:0.85rem; color:var(--muted); margin-bottom:12px; }
+  .skill-pills{ display:flex; gap:10px; flex-wrap:wrap; }
+  .skill-pill{
+    font-family:'JetBrains Mono'; font-size:0.82rem;
+    padding:7px 14px; border-radius:7px;
+    background:var(--card); border:1px solid var(--border);
+    color:var(--paper);
+  }
+  .skill-pill.learning{ color:var(--sage); border-color:rgba(127,168,140,0.3); }
+
+  /* ===== CONTACT / FOOTER ===== */
+  footer{ padding:64px 0 48px; }
+  footer h2{ font-size:1.6rem; margin-bottom:14px; letter-spacing:-0.02em; }
+  footer p{ color:var(--muted); max-width:440px; margin-bottom:28px; }
+  .contact-links{ display:flex; gap:24px; flex-wrap:wrap; }
+  .contact-links a{
+    font-size:0.95rem; color:var(--paper);
+    border-bottom:1px solid var(--border);
+    padding-bottom:2px;
+  }
+  .contact-links a:hover{ border-color:var(--amber); color:var(--amber); }
+  .foot-note{
+    margin-top:48px; font-size:0.8rem; color:var(--muted);
+    font-family:'JetBrains Mono';
+  }
+
+  @media (min-width:640px){
+    .projects-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px){
+    .nav-links{ display:none; }
+    header.hero{ padding:64px 0 56px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-logo">rahul<span> rai</span></div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="status-line mono">
+      <span class="status-dot"></span>
+      currently learning: react.js<span class="cursor"></span>
+    </div>
+    <h1>Building things on<br>the web, one <em>real</em><br>project at a time.</h1>
+    <p>I'm Rahul — a CS undergrad specializing in AI/ML, currently going deep on frontend development. Foundations in HTML, CSS and JavaScript are solid; React is next.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/rrahul667" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-label mono">01 · About</div>
+    <h2 class="section-title">Where I'm at</h2>
+    <p class="about-text">
+      I'm a BTech CS student building toward a software engineering career, splitting my focus between <strong>web development</strong> and <strong>GenAI</strong>. I learn by building — every project below was made to actually understand a concept, not just tick a box. Right now that means finishing React fundamentals and rebuilding this exact idea of "learn it, then ship it" with every new tool I pick up.
+    </p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-label mono">02 · Projects</div>
+    <h2 class="section-title">What I've built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Recipes</div>
+          <div class="project-links mono">
+            <a href="#" target="_blank">Live ↗</a>
+            <a href="https://github.com/rrahul667" target="_blank">Code ↗</a>
+          </div>
+        </div>
+        <div class="project-desc">A recipe browsing site built to practice semantic HTML structure and CSS layout — fetching and displaying structured content cleanly.</div>
+        <div class="tag-row">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Landing Page</div>
+          <div class="project-links mono">
+            <a href="#" target="_blank">Live ↗</a>
+            <a href="https://github.com/rrahul667" target="_blank">Code ↗</a>
+          </div>
+        </div>
+        <div class="project-desc">A fully responsive landing page focused on layout precision — flexbox/grid structuring, spacing systems, and mobile-first design.</div>
+        <div class="tag-row">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Responsive</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Rock Paper Scissors</div>
+          <div class="project-links mono">
+            <a href="#" target="_blank">Live ↗</a>
+            <a href="https://github.com/rrahul667" target="_blank">Code ↗</a>
+          </div>
+        </div>
+        <div class="project-desc">A browser game handling game logic, score tracking, and dynamic DOM updates in response to user clicks.</div>
+        <div class="tag-row">
+          <span class="tag">JavaScript</span>
+          <span class="tag">DOM</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Etch-a-Sketch</div>
+          <div class="project-links mono">
+            <a href="#" target="_blank">Live ↗</a>
+            <a href="https://github.com/rrahul667" target="_blank">Code ↗</a>
+          </div>
+        </div>
+        <div class="project-desc">A grid-based drawing app generated dynamically with JS — grid resizing, hover-based coloring, and DOM manipulation at scale.</div>
+        <div class="tag-row">
+          <span class="tag">JavaScript</span>
+          <span class="tag">DOM</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label mono">03 · Skills</div>
+    <h2 class="section-title">Toolkit</h2>
+
+    <div class="skills-group">
+      <div class="skills-group-label">Core</div>
+      <div class="skill-pills">
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">JavaScript (ES6+)</span>
+        <span class="skill-pill">Git & GitHub</span>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-label">In progress</div>
+      <div class="skill-pills">
+        <span class="skill-pill learning">React.js</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-label mono">04 · Contact</div>
+    <h2>Let's talk</h2>
+    <p>Open to internship opportunities in frontend development. Reach out — I reply fast.</p>
+    <div class="contact-links">
+      <a href="mailto:youremail@example.com">Email</a>
+      <a href="https://github.com/rrahul667" target="_blank">GitHub</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+    <div class="foot-note">built by rahul · updated july 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
